@@ -39,3 +39,10 @@ export async function saveRareCase(item: RareGeneratorCase) {
   await writeValue(JSON.stringify(next))
   return next
 }
+
+export async function deleteRareCase(id: string) {
+  const cases = await loadRareCases()
+  const next = cases.filter((item) => item.id !== id)
+  await writeValue(JSON.stringify(next))
+  return next
+}
